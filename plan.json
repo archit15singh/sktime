@@ -1,0 +1,80 @@
+{
+  "base": "eeb1f3207a6c5061a4b5c201f8204acde85e8341",
+  "candidate": "5a9cb9851744e6672171c6a7ca5fc38975bca331",
+  "allowed_paths": [
+    ".all-contributorsrc",
+    "sktime/tests/test_all_estimators.py",
+    "sktime/tests/tests/test_test_utils.py"
+  ],
+  "regression_paths": [
+    "sktime/tests/tests/test_test_utils.py"
+  ],
+  "command": [
+    "bash",
+    "-ec",
+    "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q -o addopts= --tb=short -p no:cacheprovider sktime/tests/tests/test_test_utils.py::test_constructor_preserves_fitted_estimator 2>&1 | sed -E 's@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g' "
+  ],
+  "timeout_seconds": 240,
+  "before": {
+    "exit": 1,
+    "contains": "2 failed"
+  },
+  "after": {
+    "exit": 0,
+    "contains": "2 passed"
+  },
+  "readiness": {
+    "live_entrypoint": "Constructor check on a cloned or reset forecaster",
+    "setup": {
+      "name": "Import this checkout",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -c 'import sktime,pathlib;assert pathlib.Path(sktime.__file__).resolve()==pathlib.Path(\"sktime/__init__.py\").resolve();print(\"checkout verified\",sktime.__version__)'"
+      ],
+      "contains": "checkout verified"
+    },
+    "controls": [
+      {
+        "kind": "normal",
+        "name": "Keep the fitted forecaster",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython - <<'PY'\nfrom sktime.base import BaseObject\nfrom sktime.forecasting.naive import NaiveForecaster\nfrom sktime.tests.test_all_estimators import TestAllObjects\nimport pandas as pd\nclass Wrapper(BaseObject):\n    def __init__(self, forecaster):\n        self.forecaster = forecaster\n        super().__init__()\n    @classmethod\n    def get_test_params(cls, parameter_set=\"default\"):\n        return {\"forecaster\":NaiveForecaster().fit(pd.Series([1.,2.]))}\nTestAllObjects().test_constructor(Wrapper)\nprint('verified')\nPY"
+        ],
+        "contains": "verified"
+      },
+      {
+        "kind": "boundary",
+        "name": "Allow reserved parameter substitution",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython - <<'PY'\nfrom sktime.base import BaseObject\nfrom sktime.forecasting.naive import NaiveForecaster\nfrom sktime.tests.test_all_estimators import TestAllObjects\nimport pandas as pd\nclass Wrapper(BaseObject):\n    def __init__(self, forecaster):\n        self.forecaster = forecaster.clone()\n        super().__init__()\n    @classmethod\n    def get_test_params(cls, parameter_set=\"default\"):\n        return {\"forecaster\":NaiveForecaster().fit(pd.Series([1.,2.]))}\n    _tags = {\"reserved_params\":[\"forecaster\"]}\nTestAllObjects().test_constructor(Wrapper)\nprint('verified')\nPY"
+        ],
+        "contains": "verified"
+      },
+      {
+        "kind": "failure",
+        "name": "Reject a missing parameter attribute",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython - <<'PY'\nfrom sktime.base import BaseObject\nfrom sktime.forecasting.naive import NaiveForecaster\nfrom sktime.tests.test_all_estimators import TestAllObjects\nimport pandas as pd\nclass Wrapper(BaseObject):\n    def __init__(self, forecaster):\n        self.other = forecaster\n        super().__init__()\n    @classmethod\n    def get_test_params(cls, parameter_set=\"default\"):\n        return {\"forecaster\":NaiveForecaster().fit(pd.Series([1.,2.]))}\ntry:\n    TestAllObjects().test_constructor(Wrapper)\nexcept AssertionError as exc:\n    assert 'forecaster' in str(exc)\nelse:\n    raise AssertionError(\"missing attribute accepted\")\nprint('verified')\nPY"
+        ],
+        "contains": "verified"
+      }
+    ],
+    "exclusions": {},
+    "suite": {
+      "name": "Test utilities and constructor checks",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q -o addopts= --tb=short -p no:cacheprovider sktime/tests/tests/test_test_utils.py sktime/tests/test_all_estimators.py::TestAllObjects::test_constructor 2>&1 | sed -E 's@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g' "
+      ],
+      "contains": "329 passed"
+    }
+  }
+}
