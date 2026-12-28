@@ -1,6 +1,6 @@
 {
   "base": "eeb1f3207a6c5061a4b5c201f8204acde85e8341",
-  "candidate": "54a52c8c648b74035b9b1c34c98ec1d2cd8b5029",
+  "candidate": "af712dfb970c20c58b470d1301e0682bfcfb5567",
   "allowed_paths": [
     ".all-contributorsrc",
     "sktime/tests/test_all_estimators.py",
@@ -12,19 +12,19 @@
   "command": [
     "bash",
     "-ec",
-    "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q -o addopts= --tb=short -p no:cacheprovider sktime/tests/tests/test_test_utils.py::test_constructor_preserves_fitted_estimator 2>&1 | sed -E 's@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g' "
+    "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q -o addopts= --tb=short -p no:cacheprovider sktime/tests/tests/test_test_utils.py::test_constructor_preserves_estimator 2>&1 | sed -E 's@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g' "
   ],
   "timeout_seconds": 240,
   "before": {
     "exit": 1,
-    "contains": "2 failed"
+    "contains": "3 failed"
   },
   "after": {
     "exit": 0,
-    "contains": "2 passed"
+    "contains": "3 passed"
   },
   "readiness": {
-    "live_entrypoint": "Constructor check on a cloned or reset forecaster",
+    "live_entrypoint": "Constructor check on a cloned, reset or reconfigured forecaster",
     "setup": {
       "name": "Import this checkout",
       "command": [
@@ -74,7 +74,7 @@
         "-ec",
         "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q -o addopts= --tb=short -p no:cacheprovider sktime/tests/tests/test_test_utils.py sktime/tests/test_all_estimators.py::TestAllObjects::test_constructor 2>&1 | sed -E 's@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g' "
       ],
-      "contains": "329 passed"
+      "contains": "330 passed"
     }
   }
 }

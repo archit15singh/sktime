@@ -1,36 +1,36 @@
 {
   "base": "eeb1f3207a6c5061a4b5c201f8204acde85e8341",
-  "candidate": "54a52c8c648b74035b9b1c34c98ec1d2cd8b5029",
-  "contract_sha256": "befa9fa7f8bd4f4097ba48efa643fe6ade5e9db14cc8f2d4bb8dbf5ab3c9a0d6",
+  "candidate": "af712dfb970c20c58b470d1301e0682bfcfb5567",
+  "contract_sha256": "40666f51346174ad6b65ee2fc49919c2f69cf81b8b2983e03c8cc3eb97980ccd",
   "regression_paths": [
     "sktime/tests/tests/test_test_utils.py"
   ],
   "command": [
     "bash",
     "-ec",
-    "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q -o addopts= --tb=short -p no:cacheprovider sktime/tests/tests/test_test_utils.py::test_constructor_preserves_fitted_estimator 2>&1 | sed -E 's@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g' "
+    "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q -o addopts= --tb=short -p no:cacheprovider sktime/tests/tests/test_test_utils.py::test_constructor_preserves_estimator 2>&1 | sed -E 's@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g' "
   ],
   "before": {
     "exit": 1,
     "expected_exit": 1,
-    "signal": "2 failed",
+    "signal": "3 failed",
     "signal_observed": true,
     "log": "before.log",
-    "log_sha256": "05a6a11a1329cf9f4261d06ed9eea4415c2d60b3a3017184d0a39b04a016c948",
+    "log_sha256": "b267462113a369dda96fe11d4ab9234b540827abbf92c610e1545feb712e3e63",
     "passed": true
   },
   "after": {
     "exit": 0,
     "expected_exit": 0,
-    "signal": "2 passed",
+    "signal": "3 passed",
     "signal_observed": true,
     "log": "after.log",
-    "log_sha256": "b834d154d8fc19fda76f00fad8fc11f1864ec2cdb75b2d532f7ca2baa05191a8",
+    "log_sha256": "4b02c0b3248ce348c9ad99469f77162b78d6b467ea8a1b8559e71bce94b39f39",
     "passed": true
   },
   "readiness": {
     "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
-    "live_entrypoint": "Constructor check on a cloned or reset forecaster",
+    "live_entrypoint": "Constructor check on a cloned, reset or reconfigured forecaster",
     "setup": {
       "baseline": {
         "exit": 0,
@@ -162,10 +162,10 @@
     "suite": {
       "exit": 0,
       "expected_exit": 0,
-      "signal": "329 passed",
+      "signal": "330 passed",
       "signal_observed": true,
       "log": "suite.log",
-      "log_sha256": "8be0fac6f7bf2d717778e4396d3464efbe26bf4a73d77f01c3f66ce465b64fc3",
+      "log_sha256": "342d69b9d764522a2c04a3a1706126966632d80937d70e52eb76d9c42e5928fe",
       "passed": true,
       "name": "Test utilities and constructor checks",
       "command": [
