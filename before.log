@@ -1,16 +1,16 @@
 FF                                                                       [100%]
 =================================== FAILURES ===================================
 ______________ test_constructor_preserves_fitted_estimator[clone] ______________
-sktime/tests/tests/test_test_utils.py:201: in test_constructor_preserves_fitted_estimator
+sktime/tests/tests/test_test_utils.py:203: in test_constructor_preserves_fitted_estimator
     with pytest.raises(AssertionError, match="forecaster"):
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E   Failed: DID NOT RAISE AssertionError
 ______________ test_constructor_preserves_fitted_estimator[reset] ______________
-sktime/tests/tests/test_test_utils.py:201: in test_constructor_preserves_fitted_estimator
+sktime/tests/tests/test_test_utils.py:203: in test_constructor_preserves_fitted_estimator
     with pytest.raises(AssertionError, match="forecaster"):
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E   Failed: DID NOT RAISE AssertionError
 =========================== short test summary info ============================
 FAILED sktime/tests/tests/test_test_utils.py::test_constructor_preserves_fitted_estimator[clone]
 FAILED sktime/tests/tests/test_test_utils.py::test_constructor_preserves_fitted_estimator[reset]
-2 failed in 1.00s
+2 failed in 0.99s

@@ -1,6 +1,6 @@
 {
   "base": "eeb1f3207a6c5061a4b5c201f8204acde85e8341",
-  "candidate": "5a9cb9851744e6672171c6a7ca5fc38975bca331",
+  "candidate": "54a52c8c648b74035b9b1c34c98ec1d2cd8b5029",
   "allowed_paths": [
     ".all-contributorsrc",
     "sktime/tests/test_all_estimators.py",

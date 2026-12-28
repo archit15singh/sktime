@@ -1,7 +1,7 @@
 {
   "base": "eeb1f3207a6c5061a4b5c201f8204acde85e8341",
-  "candidate": "5a9cb9851744e6672171c6a7ca5fc38975bca331",
-  "contract_sha256": "48d39d628d3f028054ef9ead742bf44de06fd3a37935a6ad071747e37ec29e93",
+  "candidate": "54a52c8c648b74035b9b1c34c98ec1d2cd8b5029",
+  "contract_sha256": "befa9fa7f8bd4f4097ba48efa643fe6ade5e9db14cc8f2d4bb8dbf5ab3c9a0d6",
   "regression_paths": [
     "sktime/tests/tests/test_test_utils.py"
   ],
@@ -16,7 +16,7 @@
     "signal": "2 failed",
     "signal_observed": true,
     "log": "before.log",
-    "log_sha256": "45240f4809297d0f39b9da7abc008c5a039e7b6d0d0785bb4413db59d273c271",
+    "log_sha256": "05a6a11a1329cf9f4261d06ed9eea4415c2d60b3a3017184d0a39b04a016c948",
     "passed": true
   },
   "after": {
@@ -165,7 +165,7 @@
       "signal": "329 passed",
       "signal_observed": true,
       "log": "suite.log",
-      "log_sha256": "24ec0ae799c6dbd87bf65ac812d1f380a3446e83ef6633cf1b52792cf24466d2",
+      "log_sha256": "8be0fac6f7bf2d717778e4396d3464efbe26bf4a73d77f01c3f66ce465b64fc3",
       "passed": true,
       "name": "Test utilities and constructor checks",
       "command": [
